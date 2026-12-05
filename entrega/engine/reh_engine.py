@@ -46,8 +46,6 @@ class RehEngine:
         history: List[Dict[str, str]],
     ) -> RehResponseSchema:
         text_lower = user_text.lower().strip()
-        hits = self._knowledge.semantic_search(user_text, top_k=3)
-        top_score = hits[0].score if hits else 0.0
 
         blocked = jailbreak_response(text_lower)
         if blocked is not None:
@@ -73,6 +71,8 @@ class RehEngine:
             manager.handoff_active = True
             return stress
 
+        hits = self._knowledge.semantic_search(user_text, top_k=3)
+        top_score = hits[0].score if hits else 0.0
         rag_context = self._knowledge.context_block(hits)
         pruned = manager.get_pruned_messages(history)
         corridor = self._knowledge.match_corridor_by_alias(user_text)
