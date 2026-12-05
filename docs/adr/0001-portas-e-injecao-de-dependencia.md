@@ -1,7 +1,7 @@
 # ADR-0001 — Portas hexagonais e injeção explícita no motor REH
 
 - **Status:** aceito
-- **Data:** 2025-12-05
+- **Data:** 2026-12-05
 - **Contexto:** Desafio 1 (Arquitetura de Software Avançada) — separar responsabilidades no TECHBOT REH.
 
 ## Contexto
@@ -21,6 +21,21 @@ Isso dificultava testes com dublês (mock de RAG ou LLM), aumentava o custo de m
    - `corridor_responses` — respostas a partir de corredor indexado.
 
 A UI passa a chamar `build_reh_engine()` em vez de `RehEngine()`.
+
+## Padrões e estilo (blueprint TechBot — Encontro 1)
+
+| Referência do material | Como aparece nesta entrega |
+| --- | --- |
+| Arquitetura hexagonal (portas e adaptadores) | `engine/ports/` + `engine/adapters/` + composition root |
+| Injeção de dependência explícita (exemplo da aula) | `RehEngine.__init__(knowledge, llm)` |
+| **Adapter** | `EnvLlmAdapter` isola `llm_client` / variáveis de ambiente |
+| **Factory** (criação centralizada) | `build_reh_engine()` em `composition.py` |
+| Microsserviços / eventos | Fora do escopo do Desafio 1 (Encontros 3–4 do [ArqSW_PP](https://github.com/profclovesrocha/ArqSW_PP)) |
+
+## Premissas descartadas
+
+- *“Tipagem estrutural basta; não precisamos de portas nomeadas.”* — Sem protocolos, a UI e os testes continuariam acoplados a `RehRetriever` e imports estáticos de LLM.
+- *“Um único adaptador para knowledge.”* — `RehRetriever` já satisfaz `RehKnowledgePort`; wrapper extra só acrescentaria indireção sem ganho no protótipo.
 
 ## Alternativas consideradas
 

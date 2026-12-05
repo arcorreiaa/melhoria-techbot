@@ -1,5 +1,7 @@
 # Integração da melhoria no TECHBOOT-REH
 
+Esta pasta `entrega/` é o pacote do **Desafio 1** (modularização + ADRs). Após copiar para o baseline, o comportamento deve permanecer o da suíte de roteamento.
+
 ## Arquivos novos
 
 Copiar para o repositório [TECHBOOT-REH](https://github.com/arcorreiaa/TECHBOOT-REH):

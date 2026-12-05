@@ -17,4 +17,14 @@ Toda a orquestração vivia em `engine/processor.py` (~290 linhas), com instanci
 | `corridor_responses.py` | Respostas a partir de corredor indexado |
 | `processor.py` | Façade compatível com imports antigos |
 
+## Padrões de projeto (alinhamento blueprint)
+
+| Padrão | Onde |
+| --- | --- |
+| **Adapter** | `adapters/llm_adapter.py` — porta `LlmGenerationPort` ↔ `llm_client` |
+| **Factory** | `composition.build_reh_engine()` — criação única dos adaptadores |
+| **Chain of Responsibility** | `reh_engine.py` — estágios jailbreak → fatos → handoff → RAG/LLM → fallback |
+
+Detalhe da ordem RAG/guardas: [`ALTERACOES.md`](ALTERACOES.md).
+
 Decisões registradas em [`../docs/adr/`](../docs/adr/).
