@@ -1,7 +1,7 @@
 # ADR-0002 — Precedência entre LLM, fatos operacionais e fallback local
 
 - **Status:** aceito
-- **Data:** 2025-12-05
+- **Data:** 2026-12-05
 - **Contexto:** Desafio 1 — registrar trade-offs na orquestração conversacional REH.
 
 ## Contexto
@@ -22,6 +22,10 @@ Manter a seguinte **cadeia de precedência** (primeiro match vence):
 6. **Roteamento REH local** — corredor, meteo por TMA, hit semântico; depois L1 → L2 → L3.
 
 O LLM **não** substitui fatos operacionais nem guardas de segurança: isso preserva a política “zero alucinação” do projeto ENGSW01.
+
+**Implementação:** em `RehEngine.process`, `semantic_search` e `context_block` só executam **após** os estágios 1–3. Isso materializa a precedência e reduz custo de indexação em mensagens já resolvidas por guardas ou fatos locais (ver `entrega/ALTERACOES.md`).
+
+A sequência de estágios segue **Chain of Responsibility** (cada elo decide ou repassa ao próximo ramo do fluxo).
 
 ## Alternativas consideradas
 
